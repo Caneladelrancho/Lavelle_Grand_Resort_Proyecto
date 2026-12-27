@@ -40,6 +40,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/rooms", "/api/amenities", "/api/categories").permitAll()
                         .requestMatchers("/api/rooms/**", "/api/amenities/**", "/api/categories/**", "/api/characteristics/**").hasRole("ADMIN")
+                        .requestMatchers("/api/favorites/**").hasRole("USER")
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/images/**").permitAll()
                         .requestMatchers(

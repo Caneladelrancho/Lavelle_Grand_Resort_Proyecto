@@ -64,4 +64,10 @@ public class GlobalException {
     public ResponseEntity<String> handleInvalidBodyErrors(HttpMessageNotReadableException e){
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("El cuerpo de la petición es inválido o está vacío.");
     }
+
+    //Codigo 403 forbidden
+    @ExceptionHandler(ForbiddenResourceException.class)
+    public ResponseEntity<String> handleForbiddenResource(ForbiddenResourceException e){
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(e.getMessage());
+    }
 }

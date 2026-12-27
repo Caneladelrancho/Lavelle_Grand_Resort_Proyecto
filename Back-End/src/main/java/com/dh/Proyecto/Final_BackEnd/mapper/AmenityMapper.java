@@ -22,6 +22,7 @@ public class AmenityMapper {
         productDisplayDto.setName(amenity.getName());
         productDisplayDto.setDescription(amenity.getDescription());
         productDisplayDto.setType("AMENITY");
+        productDisplayDto.setNeedsReservation(amenity.getNeedsReservation());
 
         List<String> imageUrls = imageService.findImageUrlsAmenity(amenity);
         productDisplayDto.setImagesUrl(imageUrls);

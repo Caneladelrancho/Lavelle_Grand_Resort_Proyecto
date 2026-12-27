@@ -95,7 +95,6 @@ public class RoomService implements IRoomService {
     @Override
     public List<ProductDisplayDto> displayRooms() {
 
-
             List<Room> rooms = roomRepository.findAll();
 
             if (rooms.isEmpty()){
