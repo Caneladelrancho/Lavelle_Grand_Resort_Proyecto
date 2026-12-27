@@ -23,6 +23,7 @@
 }
 
 .pfr-content-container {
+    max-width: 1600px;
     width: 80%;
     margin: 0 auto;
     margin-bottom: 7rem;
@@ -74,39 +75,43 @@
     margin-top: 0.25rem;
 }
 
-.pfr-nav-container{
-    margin-top: clamp(3rem, 3rem, 5rem);
+.pfr-welcome-title{
+    color: #034363;
+    font-weight: 100;
+    font-size: 2rem;
+
+}
+
+.pfr-welcome-container p{
+    color: #034363;
+
+}
+
+.pfr-nav-container{    
+    margin-top: clamp(2rem, 2rem, 3rem);
     background-color: #034363;
     color: #FECF72;
     border-radius: 5px;
-    padding: 1rem;   
+    padding: 0.5rem 1rem;   
 
 }
 
 .pfr-nav-list{
-    display: flex;
-    justify-content: space-evenly;
+    display: flex;    
     list-style-type: none;       
 }
 
 .pfr-nav-list li{
     cursor: pointer;
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem;
 }
 
-.pfr-img-container {    
-    display: flex;    
-    margin-top: clamp(0rem, 5rem, 9rem);
-    justify-content: space-evenly;
-    flex-wrap: wrap;
-}
-
-.pfr-card-img {
-    flex: 1 1 0;
-    min-width: 160px;
-    max-width: 260px;
-    border-radius: 0.85rem;
-    overflow: hidden;    
-    transition: transform 0.25s ease, box-shadow 0.25s ease;       
+.pfr-nav-list li.active{
+    background-color: #FECF72;
+    color: #034363;    
+    border-radius: 2px;
 }
 
 .pfr-card-img:hover {
@@ -146,16 +151,137 @@
     object-position: center 40%;
 }
 
-/*---------RESPONSIVE----------*/
-/*--MOBILE--*/
-@media screen and (max-width: 480px) {
+.pfr-btm-cards-container{
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   gap: 1.5rem;
+   
+}
 
-    .banner-title{
-        font-size: 1.5rem;
+.pfr-subcard{
+    margin-top: 3rem;
+    border: 1px solid #034363;
+    border-radius: 5px;
+    padding: 35px;
+}
+
+.pfr-subcard-title{
+    color: #034363;
+    font-weight: 100;
+}
+
+.pfr-subcard-text{
+    color: #1B839D;
+}
+
+.pfr-subcard-btn{
+    padding: 18px 13px;
+    border: 1px solid #034363;
+    background: none;
+    color: #034363;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/*---------RESPONSIVE----------*/
+/*--TABLET--*/
+@media screen and (max-width: 768px) {
+    .pfr-content-container {
+        width: 90%;
     }
 
-    .pfr-nav-list{
+    .pfr-nav-list {
+        padding: 0;
+        margin: 0;
+        align-items: stretch;
         font-size: 0.8rem;
     }
 
+    .pfr-nav-list li {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+/*--MOBILE--*/
+@media screen and (max-width: 480px) {
+    .banner-title {
+        font-size: 1.5rem;
+    }
+
+    .pfr-content-container {
+        width: 92%;
+        margin-bottom: 3rem;
+        box-sizing: border-box;
+    }
+
+    .pfr-welcome-container {
+        margin-top: 1.5rem;
+    }
+
+    .pfr-welcome-title {
+        font-size: 1.65rem;
+        line-height: 1.25;
+        margin: 0 0 0.5rem 0;
+    }
+
+    .pfr-welcome-container p {
+        font-size: 0.85rem;
+        line-height: 1.45;
+        margin: 0;
+    }
+
+    .pfr-nav-container {
+        margin-top: 1.5rem;
+        padding: 0.6rem 0.5rem;
+        box-sizing: border-box;
+    }
+
+    .pfr-nav-list {
+        flex-direction: column;
+        padding: 0;
+        margin: 0;
+        gap: 0.25rem;
+        font-size: 0.85rem;
+    }
+
+    .pfr-nav-list li {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.85rem 1rem;
+    }
+
+    .pfr-nav-list li.active {
+        border-radius: 3px;
+    }
+
+    .pfr-btm-cards-container {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .pfr-subcard {
+        margin-top: 0;
+        padding: 1.5rem 1.25rem;
+        box-sizing: border-box;
+    }
+
+    .pfr-subcard-title {
+        font-size: 1.4rem;
+        margin: 0 0 0.75rem 0;
+    }
+
+    .pfr-subcard-text {
+        font-size: 0.85rem;
+        line-height: 1.5;
+        margin: 0 0 1.25rem 0;
+    }
+
+    .pfr-subcard-btn {
+        padding: 0.85rem 1.5rem;
+        font-size: 0.8rem;
+    }
 }

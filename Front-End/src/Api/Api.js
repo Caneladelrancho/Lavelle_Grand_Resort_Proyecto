@@ -178,3 +178,20 @@ export const updateCharacteristic = async(id, characteristicData) =>{
     const response = await api.put(`/characteristics/${id}`, characteristicData)
     return response.data
 }
+
+//--------------FAVORITOS---------//
+export const addFavorite = async(favoriteData)=>{
+    const response = await api.post('/favorites/add', favoriteData)
+    return response.data
+}
+
+export const getAllFavorites = async () => {
+    const response = await api.get('/favorites')
+    return response.data    
+}
+
+export const deleteFavorite = async (favoriteId) => {
+    const response = await api.delete(`/favorites/${favoriteId}`)
+    return response.data
+    
+}

@@ -1,0 +1,174 @@
+.upcoming-container{
+    margin-top: 3rem;
+    border: 1px solid #034363;
+    border-radius: 5px;
+    padding: 35px;
+}
+
+.next-reser-container{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #034363;
+    padding-bottom: 2rem;
+}
+
+.next-reservation h3{
+    color: #1B839D;
+    font-size: 0.9rem;   
+}
+
+.next-reservation h2{
+    color: #034363;
+    font-weight: 100;
+}
+
+.next-reservation p{
+    color: #034363;
+    font-size: 0.8rem;
+}
+
+.upc-confirm-btn{
+    border: none;
+    padding: 16px 13px;
+    border-radius: 3px;
+    background-color: #1B839D;
+    color: #FECF72;
+}
+
+.upc-details-container{
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    justify-content: space-between;
+    border-bottom: 1px solid #034363;
+    gap: 13rem;
+    padding-bottom: 2rem;
+}
+
+.upc-details p{
+    color: #1B839D;
+    font-size: 0.9rem;
+}
+
+.upc-details h2{
+    color: #034363;
+    font-weight: 100;
+}
+
+.upc-reference-container{
+    padding-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.upc-reference-container h4{
+    font-weight: 100;
+    color: #1B839D;
+}
+
+.upc-reference p{
+    color: #034363;
+}
+
+.upc-check-button{
+    border: none;
+    padding: 16px 13px;
+    border-radius: 3px;
+    background-color: #FECF72;
+    color: #034363;
+
+}
+
+/*---------RESPONSIVE----------*/
+/*--TABLET--*/
+@media screen and (max-width: 768px) {
+    .upc-details-container {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+}
+
+/*--MOBILE--*/
+@media screen and (max-width: 480px) {
+    .upcoming-container {
+        margin-top: 1.5rem;
+        padding: 1.5rem 1.25rem;
+        box-sizing: border-box;
+    }
+
+    .next-reser-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.85rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .next-reservation h3 {
+        font-size: 0.75rem;
+        margin: 0 0 0.3rem 0;
+        font-weight: 100;
+    }
+
+    .next-reservation h2 {
+        font-size: 1.5rem;
+        margin: 0 0 0.3rem 0;
+    }
+
+    .next-reservation p {
+        font-size: 0.85rem;
+        margin: 0;
+    }
+
+    .upc-confirm-btn {
+        padding: 0.6rem 1.1rem;
+        font-size: 0.75rem;
+    }
+
+    .upc-details-container {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        padding: 1.5rem 0;
+    }
+
+    .upc-details p {
+        font-size: 0.75rem;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .upc-details p:last-child {
+        color: #034363;
+        margin: 0;
+    }
+
+    .upc-details h2 {
+        font-size: 1.25rem;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .upc-reference-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding-top: 1.5rem;
+    }
+
+    .upc-reference h4 {
+        font-size: 0.75rem;
+        margin: 0 0 0.25rem 0;
+    }
+
+    .upc-reference p {
+        font-size: 0.9rem;
+        margin: 0;
+    }
+
+    .upc-check-button {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.9rem 1rem;
+        font-size: 0.85rem;
+        text-align: center;
+        cursor: pointer;
+    }
+}

@@ -1,14 +1,21 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import { getAllAmenities, getAllRooms } from "../../Api/Api"
-import '../../styles/User/productDetail.css'
 import { iconOptions } from "../../utils/iconOptions"
+import { roomPolicies } from "../../utils/roomPolicies"
+import { amenityPolicies } from "../../utils/amenityPolicies"
+import { useFavorites } from "../../utils/FavoritesContext"
+import { useAuth } from "../Authentication/AuthContext"
+import '../../styles/User/productDetail.css'
 
 
 export const ProductDetailComponent = () => {
 
     const { type, id } = useParams()
     const navigate = useNavigate()
+    const { user } = useAuth()
+    const { favoriteList, handleAddFavorite, handleRemoveFavorite } = useFavorites()
+
 
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -19,7 +26,7 @@ export const ProductDetailComponent = () => {
         "Suite": "a3be20d8-39fb-40a1-9ab4-3b09376fe900_su_1.jpeg",
         "Habitación Deluxe": "e3a0a72d-db15-432b-856d-dc05299f7cb7_deluxe_2.jpeg",
         "Villa privada": "0dc37f67-dd5b-44a2-8c96-542e2ef99f02_villa_1.jpeg",
-        "Habitación Premium": "17861b9f-e54f-48da-9911-479642c06ed5_pre_3.jpeg",
+        "Habitación Serenity": "17861b9f-e54f-48da-9911-479642c06ed5_pre_3.jpeg",
         //Amenities
         "spa": "9a0c8a70-07d5-403c-8097-41257dbff283_spa_6.JPG",
         "Experiencias gastronómicas": "4e139d08-fb8a-44ce-b94c-11efc192a0ca_Gastro_2.jpg",
@@ -50,8 +57,6 @@ export const ProductDetailComponent = () => {
                 if (foundProduct) {
                     setProduct(foundProduct)
                     console.log(foundProduct);
-
-                    //setSelectedImage(0)
                 }
 
                 setLoading(false)
@@ -80,7 +85,26 @@ export const ProductDetailComponent = () => {
     const coverImageName = coverImages[product.name]
     const galleryImages = product.imagesUrl.filter(url => !url.includes(coverImageName))
 
+    const isProductFavorite = () => {
+        return favoriteList.some((favorite) => favorite.productId === product.id && favorite.productType === type)
+    }
 
+    const handleFavoriteClick = () => {
+        if (!user) {
+            navigate('/login')
+            return
+        }
+
+        const existingFavorite = favoriteList.find((favorite) => favorite.productId === product.id && favorite.productType === type)
+
+        if (existingFavorite) {
+            handleRemoveFavorite(existingFavorite.favoriteId)
+        } else {
+            handleAddFavorite({ productId: product.id, productType: type })
+        }
+    }
+
+    const showFavoriteButton = !user || user.role === "ROLE_USER"
 
     return (
         <div className="product-container">
@@ -100,6 +124,26 @@ export const ProductDetailComponent = () => {
                         <img src='/img/return-arrow.png' alt="volver" />
                     </button>
                 </div>
+
+                {/*FAVORITOS*/}
+                {showFavoriteButton &&
+                    <button
+                        className='favorite-detail-button'
+                        onClick={handleFavoriteClick}>
+                        {isProductFavorite()
+                            ?
+                            <>
+                                <img className='favorite-detail-icon' src='/img/heart-solid-full.svg' alt='desmarcar favorito' />
+                                <span className="favorite-detail-text">Eliminar de favoritos</span>
+                            </>
+                            :
+                            <>
+                                <img className='favorite-detail-icon' src='/img/heart-regular-full.svg' alt='marcar favorito' />
+                                <span className="favorite-detail-text">Agregar a favoritos</span>
+                            </>
+                        }
+                    </button>
+                }
 
                 {/*GALERIA*/}
                 <div className="gallery-section">
@@ -157,7 +201,6 @@ export const ProductDetailComponent = () => {
                                 if (!iconOption) {
                                     return null
                                 } else {
-
                                     return (
                                         <div key={characteristic.id} className="room-char-icon">
                                             <iconOption.Icon size={25} />
@@ -165,6 +208,45 @@ export const ProductDetailComponent = () => {
                                         </div>
                                     )
                                 }
+                            })}
+                        </div>
+                    </div>
+                )}
+
+                {/*POLITICAS ROOMS*/}
+                {type === 'ROOM' && (
+                    <div className="policy-prod-main">
+                        <h2 className="policy-prod-title">Políticas de estadía</h2>
+                        <div className="policy-prod-list">
+                            {roomPolicies.map(policy => {
+                                return (
+                                    <div key={policy.title}>
+                                        <h3 className="policy-prod-name">
+                                            {policy.title}
+                                        </h3>
+                                        <div className="policy-prod-description">
+                                            {policy.description}
+                                        </div>
+                                    </div>
+                                )
+                            })}
+                        </div>
+                    </div>
+                )}
+                {/*POLITICAS AMENITIES*/}
+                {type === 'AMENITY' && amenityPolicies[product.id] && (
+                    <div className="policy-prod-main">
+                        <h2 className="policy-prod-title">Políticas de servicio</h2>
+                        <div className="policy-prod-list">
+                            {amenityPolicies[product.id].map(policy => {
+                                return (
+                                    <div key={policy.title}>
+                                        <h3 className="policy-prod-name">{policy.title}</h3>
+                                        <div className="policy-prod-description">
+                                            {policy.description}
+                                        </div>
+                                    </div>
+                                )
                             })}
                         </div>
                     </div>

@@ -2,12 +2,25 @@
     overflow: hidden;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    height: clamp(400px, 60vw, 550px);
+    /* height: clamp(400px, 60vw, 550px); */
+    position: relative;
 }
 
 .product-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 4px 12px #034363;
+}
+
+.favorite-button{
+    position: absolute;
+    top: 0.1rem;
+    left: -5px;
+    border: none;
+    background: none;   
+}
+
+.favorite-icon{
+    width: 2.5rem;
 }
 
 .product-image {

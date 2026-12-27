@@ -1,26 +1,31 @@
-import { useContext } from "react"
-import { useAuth } from "../Authentication/AuthContext"
-import '../../styles/User/profile.css'
-import { useNavigate } from "react-router-dom"
-
+import { useAuth } from "../Authentication/AuthContext";
+import { useNavigate } from "react-router-dom";
+import { FavoriteListComponent } from "../User/FavoriteListComponent";
+import { UpcomingReservationsComponent } from "../User/UpcomingReservationsComponent";
+import { useState } from "react";
+import "../User/FavoriteListComponent";
+import "../User/UpcomingReservationsComponent";
+import "../../styles/User/profile.css";
 
 const getInitials = (name, lastName) => {
-  const first = name?.charAt(0) ?? ""
-  const last = lastName?.charAt(0) ?? ""
-  return (first + last).toUpperCase()
-}
+  const first = name?.charAt(0) ?? "";
+  const last = lastName?.charAt(0) ?? "";
+  return (first + last).toUpperCase();
+};
 
 export const ProfileComponent = () => {
+  const [activeTab, setActiveTab] = useState("proximas");
 
-  const { user } = useAuth()
-  const navigate = useNavigate()
-  const { logout } = useAuth()
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  
 
   const handleLogout = () => {
-    logout() //borra el token
-    navigate('/') //redirige al login
-  }
+    logout(); //borra el token
+    navigate("/"); //redirige al login
+  };
 
+  console.log(activeTab);
 
   return (
     <div className="profile-container">
@@ -44,36 +49,70 @@ export const ProfileComponent = () => {
           Cerrar sesión
         </button>
 
+        <div className="pfr-welcome-container">
+          <h2 className="pfr-welcome-title">
+            Bienvenida de nuevo, {user?.name}
+          </h2>
+          <p>
+            Tu próxima estancia empieza aquí. Todos los detalles, en un solo
+            lugar.
+          </p>
+        </div>
+
         <div className="pfr-nav-container">
           <ul className="pfr-nav-list">
-            <li>Historial de reservas</li>
-            <li>Proximas reservas</li>
-            <li>Mis favoritos</li>
+            <li
+              onClick={() => setActiveTab("historial")}
+              className={activeTab === "historial" ? "active" : ""}
+            >
+              Historial de reservas
+            </li>
+            <li
+              onClick={() => setActiveTab("proximas")}
+              className={activeTab === "proximas" ? "active" : ""}
+            >
+              Próximas reservas
+            </li>
+            <li
+              onClick={() => setActiveTab("favoritos")}
+              className={activeTab === "favoritos" ? "active" : ""}
+            >
+              Mis favoritos
+            </li>
           </ul>
         </div>
 
-        <div className="pfr-img-container">
+        {activeTab === "historial" && <p>Historial de reservas</p>}
+        {activeTab === "proximas" && <UpcomingReservationsComponent />}
+        {activeTab === "favoritos" && <FavoriteListComponent />}
 
-          <div className="pfr-card-img boat">
-            <div className="img-wrapper">
-              <img src="/img/boat.jpeg" alt="boat" />
+        {activeTab !== "favoritos" && (
+          <div className="pfr-btm-cards-container">
+            <div className="pfr-subcard">
+              <h2 className="pfr-subcard-title">Mis favoritos</h2>
+              <p className="pfr-subcard-text">
+                Tus lugares por descubrir. Reúne aquí las estancias que te
+                inspiran.
+              </p>
+              <button
+                className="pfr-subcard-btn"
+                onClick={() => setActiveTab("favoritos")}
+              >
+                Ver favoritos
+              </button>
+            </div>
+
+            <div className="pfr-subcard">
+              <h2 className="pfr-subcard-title">Datos personales</h2>
+              <p className="pfr-subcard-text">
+                {user?.name} {user?.lastName}. Tu información personal, siempre
+                a mano.
+              </p>
+              <button className="pfr-subcard-btn">Ver mi perfil</button>
             </div>
           </div>
-
-          <div className="pfr-card-img villa">
-            <div className="img-wrapper">
-              <img src="/img/villa.jpeg" alt="villa" />
-            </div>
-          </div>
-
-          <div className="pfr-card-img pool">
-            <div className="img-wrapper">
-              <img src="/img/pool.jpg" alt="piscina" />
-            </div>
-          </div>
-
-        </div>        
+        )}
       </div>
     </div>
-  )
-}
+  );
+};

@@ -1,6 +1,5 @@
 import { Navigate } from "react-router-dom"
 import { useAuth } from "./AuthContext"
-import { replace } from "react-router-dom"
 
 
 export const ProtectedRoute = ({children, requiredRole}) => {

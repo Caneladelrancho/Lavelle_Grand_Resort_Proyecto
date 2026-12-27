@@ -4,7 +4,8 @@ import { Link } from "react-router-dom";
 import "../../styles/User/header.css";
 
 export const HeaderComponent = () => {
-    const { user } = useAuth();
+    const {user} = useAuth();
+    
 
     const [scrolled, setScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
